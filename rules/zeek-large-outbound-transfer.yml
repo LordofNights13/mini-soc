@@ -1,0 +1,20 @@
+id: NET-EXFIL-001
+title: Large outbound data transfer
+description: >
+  A single connection moved more than 50 MB outbound. Backups, software updates
+  and cloud sync all look like this, so the value of the rule is the destination:
+  compare it against the known-good list before escalating.
+severity: medium
+source: zeek
+attack:
+  tactic: Exfiltration
+  technique: T1048
+  technique_name: Exfiltration Over Alternative Protocol
+selection:
+  event_type: zeek_conn
+  orig_bytes:
+    gt: 52428800
+condition: single
+fields: [src_ip, dest_ip, dest_port, service, orig_bytes, resp_bytes, duration]
+references:
+  - https://attack.mitre.org/techniques/T1048/

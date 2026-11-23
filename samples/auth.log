@@ -1,0 +1,29 @@
+Nov 23 09:58:12 web01 sshd[8812]: Accepted publickey for ubuntu from 10.10.4.21 port 51022 ssh2: RSA SHA256:8Zp1kQe4Yv0hGvQnR7sL2mXqJ9dTbW3cN5xA6fU0oIk
+Nov 23 09:58:12 web01 sshd[8812]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by (uid=0)
+Nov 23 10:01:33 web01 sudo[8901]:   ubuntu : TTY=pts/0 ; PWD=/home/ubuntu ; USER=root ; COMMAND=/usr/bin/apt update
+Nov 23 10:04:50 web01 sshd[8955]: Accepted publickey for ubuntu from 10.10.4.21 port 51088 ssh2: RSA SHA256:8Zp1kQe4Yv0hGvQnR7sL2mXqJ9dTbW3cN5xA6fU0oIk
+Nov 23 10:12:04 web01 sshd[9102]: Invalid user admin from 198.51.100.23 port 40122
+Nov 23 10:12:04 web01 sshd[9102]: Failed password for invalid user admin from 198.51.100.23 port 40122 ssh2
+Nov 23 10:12:07 web01 sshd[9104]: Invalid user test from 198.51.100.23 port 40138
+Nov 23 10:12:07 web01 sshd[9104]: Failed password for invalid user test from 198.51.100.23 port 40138 ssh2
+Nov 23 10:12:11 web01 sshd[9106]: Invalid user oracle from 198.51.100.23 port 40154
+Nov 23 10:12:11 web01 sshd[9106]: Failed password for invalid user oracle from 198.51.100.23 port 40154 ssh2
+Nov 23 10:12:15 web01 sshd[9108]: Failed password for root from 198.51.100.23 port 40170 ssh2
+Nov 23 10:12:15 web01 sshd[9108]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.23  user=root
+Nov 23 10:12:19 web01 sshd[9110]: Failed password for root from 198.51.100.23 port 40186 ssh2
+Nov 23 10:12:23 web01 sshd[9112]: error: maximum authentication attempts exceeded for root from 198.51.100.23 port 40186 ssh2 [preauth]
+Nov 23 10:15:02 web01 sudo[9180]:   ubuntu : TTY=pts/0 ; PWD=/var/www ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov 23 10:20:01 web01 sshd[9240]: Failed password for deploy from 203.0.113.45 port 44510 ssh2
+Nov 23 10:20:03 web01 sshd[9242]: Failed password for deploy from 203.0.113.45 port 44512 ssh2
+Nov 23 10:20:06 web01 sshd[9244]: Failed password for deploy from 203.0.113.45 port 44514 ssh2
+Nov 23 10:20:09 web01 sshd[9246]: Failed password for deploy from 203.0.113.45 port 44516 ssh2
+Nov 23 10:20:12 web01 sshd[9248]: Failed password for deploy from 203.0.113.45 port 44518 ssh2
+Nov 23 10:20:15 web01 sshd[9250]: Accepted password for deploy from 203.0.113.45 port 44520 ssh2
+Nov 23 10:20:15 web01 sshd[9250]: pam_unix(sshd:session): session opened for user deploy(uid=1001) by (uid=0)
+Nov 23 10:21:40 web01 sudo[9298]:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/bash
+Nov 23 10:21:40 web01 sudo[9298]: pam_unix(sudo:session): session opened for user root(uid=0) by deploy(uid=1001)
+Nov 23 10:22:05 web01 useradd[9312]: new user: name=svc-backup, UID=0, GID=0, home=/home/svc-backup, shell=/bin/bash
+Nov 23 10:22:06 web01 usermod[9315]: add 'svc-backup' to group 'sudo'
+Nov 23 10:22:31 web01 passwd[9320]: password changed for svc-backup
+Nov 23 10:24:09 web01 sudo[9344]:   www-data : user NOT in sudoers ; TTY=pts/2 ; PWD=/var/www ; USER=root ; COMMAND=/bin/sh
+Nov 23 10:31:52 web01 sshd[9410]: Accepted publickey for ubuntu from 10.10.4.21 port 51402 ssh2: RSA SHA256:8Zp1kQe4Yv0hGvQnR7sL2mXqJ9dTbW3cN5xA6fU0oIk

@@ -1,0 +1,27 @@
+id: WIN-EXEC-002
+title: PowerShell launched with an encoded command
+description: >
+  PowerShell started with -EncodedCommand (or an abbreviation of it), usually
+  combined with -nop and -w hidden. Base64 is not encryption: decode the blob
+  before deciding severity, because deployment tooling occasionally does this too.
+severity: high
+source: windows
+attack:
+  tactic: Defense Evasion
+  technique: T1027
+  technique_name: Obfuscated Files or Information
+selection:
+  event_type: process_create
+  process:
+    in: [powershell.exe, pwsh.exe]
+  command_line:
+    # Single-quoted YAML: backslashes are literal, so the regex needs no
+    # double escaping.
+    re:
+      - '-e(nc|ncoded|ncodedcommand)?\s+[A-Za-z0-9+/=]{40,}'
+      - 'frombase64string'
+      - '-w\s+hidden'
+condition: single
+fields: [host, user, parent_process, process, command_line]
+references:
+  - https://attack.mitre.org/techniques/T1027/

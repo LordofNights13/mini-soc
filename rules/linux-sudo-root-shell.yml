@@ -1,0 +1,27 @@
+id: LIN-SUDO-001
+title: Interactive root shell through sudo
+description: >
+  A user ran a shell as root through sudo. Legitimate for an administrator doing
+  interactive work, highly suspicious right after a remote login or from a
+  service account that should never need one.
+severity: high
+source: auth_log
+attack:
+  tactic: Privilege Escalation
+  technique: T1548.003
+  technique_name: Sudo and Sudo Caching
+selection:
+  event_type: sudo_command
+  target_user: root
+  command_line:
+    contains_any:
+      - /bin/bash
+      - /bin/sh
+      - /bin/dash
+      - /bin/zsh
+      - /usr/bin/python
+      - /bin/nc
+condition: single
+fields: [host, user, target_user, command_line, tty]
+references:
+  - https://attack.mitre.org/techniques/T1548/003/

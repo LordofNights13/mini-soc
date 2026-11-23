@@ -1,0 +1,26 @@
+id: LIN-SSH-BRUTE-001
+title: SSH brute force attempt
+description: >
+  Five or more failed SSH authentications from a single source IP inside one
+  minute. On an internet-facing host this is constant background noise, so treat
+  it as context rather than an incident until it is followed by a success
+  (see LIN-SSH-BRUTE-002).
+severity: medium
+source: auth_log
+attack:
+  tactic: Credential Access
+  technique: T1110.001
+  technique_name: Password Guessing
+selection:
+  event_type:
+    - ssh_auth_failure
+    - ssh_invalid_user
+    - ssh_max_auth_attempts
+condition:
+  type: threshold
+  group_by: [src_ip]
+  count: 5
+  window: 60s
+fields: [host, user, src_ip, src_port]
+references:
+  - https://attack.mitre.org/techniques/T1110/001/

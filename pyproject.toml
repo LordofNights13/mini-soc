@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mini-soc"
+version = "0.1.0"
+description = "A small detection engine that runs YAML rules over log files and reports what matched."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+evtx = ["python-evtx>=0.7"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+minisoc = "minisoc.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["minisoc*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

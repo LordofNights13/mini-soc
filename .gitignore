@@ -1,0 +1,27 @@
+# analysis output
+out/
+*.html
+!docs/**/*.html
+
+# real logs must never be committed
+*.evtx
+samples/private/
+
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

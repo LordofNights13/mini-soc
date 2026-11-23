@@ -1,0 +1,37 @@
+id: WIN-EXEC-001
+title: Office application spawned a command interpreter
+description: >
+  Word, Excel, PowerPoint or Outlook started a shell or script host. This is the
+  classic macro-maldoc execution chain and almost never happens during normal
+  document editing. Pull the parent document from the user's mail or temp folder
+  before it is cleaned up.
+severity: critical
+source: windows
+attack:
+  tactic: Execution
+  technique: T1059.001
+  technique_name: PowerShell
+selection:
+  event_type: process_create
+  parent_process:
+    in:
+      - winword.exe
+      - excel.exe
+      - powerpnt.exe
+      - outlook.exe
+      - msaccess.exe
+  process:
+    in:
+      - powershell.exe
+      - pwsh.exe
+      - cmd.exe
+      - wscript.exe
+      - cscript.exe
+      - mshta.exe
+      - rundll32.exe
+      - regsvr32.exe
+condition: single
+fields: [host, user, parent_process, process, command_line]
+references:
+  - https://attack.mitre.org/techniques/T1566/001/
+  - https://attack.mitre.org/techniques/T1059/001/

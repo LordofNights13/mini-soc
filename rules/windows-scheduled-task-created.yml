@@ -1,0 +1,18 @@
+id: WIN-PERS-001
+title: Scheduled task created
+description: >
+  A scheduled task was registered (event ID 4698). Software installers do this
+  legitimately, so review the task's action: a task running powershell, cmd or a
+  binary out of a user-writable directory is persistence.
+severity: medium
+source: windows
+attack:
+  tactic: Persistence
+  technique: T1053.005
+  technique_name: Scheduled Task
+selection:
+  event_type: windows_scheduled_task_created
+condition: single
+fields: [host, user, TaskName, event_id]
+references:
+  - https://attack.mitre.org/techniques/T1053/005/

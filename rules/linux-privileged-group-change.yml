@@ -1,0 +1,20 @@
+id: LIN-ACCT-002
+title: User added to a privileged group
+description: >
+  An account was added to sudo, wheel, admin, docker or lxd. The last two are
+  worth as much as root: membership allows mounting the host filesystem from a
+  container.
+severity: high
+source: auth_log
+attack:
+  tactic: Persistence
+  technique: T1098
+  technique_name: Account Manipulation
+selection:
+  event_type: user_added_to_group
+  group:
+    in: [sudo, wheel, admin, adm, root, docker, lxd]
+condition: single
+fields: [host, user, group]
+references:
+  - https://attack.mitre.org/techniques/T1098/

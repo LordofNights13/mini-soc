@@ -1,0 +1,18 @@
+id: WIN-EVAS-001
+title: Security event log cleared
+description: >
+  Event ID 1102 means somebody cleared the Security log. Outside of a documented
+  maintenance window there is no benign reason for this, and it is often the last
+  action before an attacker leaves.
+severity: critical
+source: windows
+attack:
+  tactic: Defense Evasion
+  technique: T1070.001
+  technique_name: Clear Windows Event Logs
+selection:
+  event_type: windows_log_cleared
+condition: single
+fields: [host, user, event_id]
+references:
+  - https://attack.mitre.org/techniques/T1070/001/

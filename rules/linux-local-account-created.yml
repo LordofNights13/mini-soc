@@ -1,0 +1,19 @@
+id: LIN-ACCT-001
+title: Local account created
+description: >
+  A new local user account was added. On a managed server accounts come from
+  configuration management or directory services, not from useradd on the box,
+  so this is a reliable persistence signal. UID 0 means the account is root
+  under another name.
+severity: high
+source: auth_log
+attack:
+  tactic: Persistence
+  technique: T1136.001
+  technique_name: "Create Account: Local Account"
+selection:
+  event_type: user_added
+condition: single
+fields: [host, user, uid, gid, home, shell]
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
