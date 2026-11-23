@@ -1,5 +1,9 @@
 # mini-soc
 
+[![CI](https://github.com/LordofNights13/mini-soc/actions/workflows/ci.yml/badge.svg)](https://github.com/LordofNights13/mini-soc/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 A small detection engine that reads security logs, runs YAML rules over them, and
 produces a triage-ready report mapped to MITRE ATT&CK.
 
@@ -35,7 +39,7 @@ implements the correlation layer:
 ## Quickstart
 
 ```bash
-git clone https://github.com/<you>/mini-soc.git
+git clone https://github.com/LordofNights13/mini-soc.git
 cd mini-soc
 pip install -r requirements.txt
 
